@@ -40,7 +40,7 @@ home:'https://www.bilibili.com'},
 surl:'https://www.zhihu.com/search?q=%@',
 home:'https://www.zhihu.com'},
 ];
-function createSearchButtons(){if(typeof searchEngines=="undefined")return;let e=document.createElement("div");e.id="button_group",e.className="url";for(let t of searchEngines){let n=document.createElement("div");n.className="search_button",n.textContent=t.name,n.addEventListener("click",(()=>{let e=document.querySelector("#search_input");if(!e)return;let n=e.value.trim(),o=n?t.surl.replace("%@",encodeURIComponent(n)):t.home;window.open(o,"_blank"),e.value="",e.blur()})),e.appendChild(n)}let t=document.querySelector(".search_part"),n=document.querySelector(".search_bar");t&&n&&n.nextSibling?t.insertBefore(e,n.nextSibling):t&&n&&t.appendChild(e)}document.addEventListener("DOMContentLoaded",createSearchButtons);
+function createSearchButtons(){if(typeof searchEngines=="undefined")return;let e=document.createElement("div");e.id="button_group",e.className="url";for(let t of searchEngines){let n=document.createElement("div");n.className="search_button",n.textContent=t.name,n.addEventListener("click",(()=>{let e=document.querySelector("#search_input");if(!e)return;let n=e.value.trim(),o=n?t.surl.replace("%@",encodeURIComponent(n)):t.home;window.open(o,"_blank"),e.value="",e.blur()})),e.appendChild(n)}let t=document.querySelector(".search_part"),n=document.querySelector(".search_bar_wrapper");t&&n&&n.nextSibling?t.insertBefore(e,n.nextSibling):t&&n&&t.appendChild(e)}document.addEventListener("DOMContentLoaded",createSearchButtons);
 </script>
 <!-- 搜索引擎按钮(外显) 结束 -->
 
@@ -102,14 +102,9 @@ window.addEventListener('load',()=>{const s=document.querySelector('#search_inpu
 <!-- 搜索主页收藏 结束 -->
 
 
-<!-- 收起输入法时取消聚焦 开始-->
-<script>function debounce(call,delay){let id=-1;return ()=>{if(id!==-1){clearTimeout(id);}
-id=setTimeout(()=>{call();id=-1;},delay);};}
-const portraitQuery=window.matchMedia("(orientation: portrait)");
-let portrait=portraitQuery.matches;let currentHeight=window.innerHeight;
-window.addEventListener("resize",debounce(()=>{if(portraitQuery.matches === portrait){const delta=Math.abs(window.innerHeight - currentHeight);if(delta>150){if(window.innerHeight>=currentHeight){document.querySelector("#search_input").blur();}currentHeight=window.innerHeight;}}else{portrait=portraitQuery.matches;currentHeight=window.innerHeight;}}),);
-</script>
-<!-- 收起输入法时取消聚焦 结束-->
+<!--收起输入法时取消聚焦开始-->
+<script>const vv=visualViewport,pq=matchMedia("(orientation:portrait)");let portrait=pq.matches,currentHeight=vv.height;const debounce=(fn,delay=0)=>{let id;return(...args)=>{clearTimeout(id);id=setTimeout(()=>fn(...args),delay)}};vv.addEventListener("resize",debounce(()=>{const height=vv.height;if(pq.matches===portrait){if(Math.abs(height-currentHeight)>150){if(height>=currentHeight)document.querySelector("#search_input")?.blur();currentHeight=height}}else{portrait=pq.matches;currentHeight=height}}));</script>
+<!--收起输入法时取消聚焦结束-->
 
 
 <!-- 长按聚焦唤出输入法 开始 -->
@@ -135,4 +130,4 @@ e&&(t=>document.head.insertAdjacentHTML("beforeend",`<style>#bookmark_part:befor
 
 
 <!--点击打开小书签的logo-->
-<a id="logo" href="via://bookmarks">Explorer</a>
+<a id="logo" href="v://bookmarks/?folder">Explorer</a>
